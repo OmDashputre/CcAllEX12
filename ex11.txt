@@ -1,0 +1,163 @@
+Here you go — a **clean, exam-ready** explanation/steps for:
+
+# **Launching and Configuring a Virtual Machine using Amazon EC2**
+
+This is exactly how you would write it in a practical journal or viva.
+
+---
+
+# ✅ **Experiment: Launch and Configure a Virtual Machine using Amazon EC2**
+
+## **Aim:**
+
+To launch a virtual machine (EC2 instance) on Amazon Web Services (AWS), configure it with appropriate settings, and access it remotely.
+
+---
+
+# **Procedure / Steps:**
+
+## **1. Log in to AWS Console**
+
+* Go to **[https://console.aws.amazon.com/](https://console.aws.amazon.com/)**
+* Sign in with your AWS account.
+* Select the region where you want to launch the EC2 instance.
+
+---
+
+## **2. Open EC2 Dashboard**
+
+* In the AWS Management Console, search for **EC2**.
+* Click **EC2 Dashboard**.
+* Here you can see running instances, volumes, security groups, etc.
+
+---
+
+## **3. Launch a New Instance**
+
+Click **Launch Instance** → Fill the required fields:
+
+### **a. Name the Instance**
+
+* Example: `MyEC2Server`
+
+### **b. Choose an Amazon Machine Image (AMI)**
+
+Common AMIs:
+
+* **Amazon Linux 2** (free-tier)
+* **Ubuntu Server 22.04 LTS**
+* **Windows Server 2019**
+
+### **c. Choose Instance Type**
+
+* Free-tier eligible: **t2.micro / t3.micro**
+* Defines CPU & RAM for the VM.
+
+### **d. Configure Key Pair (SSH/RDP Login)**
+
+* Select **Create Key Pair**
+* Download the `.pem` file (Linux) or `.ppk` file (Windows + PuTTY)
+
+This is required for remote login.
+
+---
+
+## **4. Configure Network Settings**
+
+### **Security Group (Firewall)**
+
+Allow:
+
+* **SSH (port 22)** for Linux
+* **RDP (port 3389)** for Windows
+* Optional: **HTTP (80)** for web server
+* Optional: **HTTPS (443)**
+
+---
+
+## **5. Configure Storage**
+
+* Set disk size (default: 8 GB)
+* Choose SSD (gp3/gp2)
+
+---
+
+## **6. Launch the Instance**
+
+* Click **Launch Instance**
+* AWS provisions the VM and assigns:
+
+  * Instance ID
+  * Public IP address
+  * Private IP address
+
+---
+
+## **7. Connect to the Instance**
+
+### **For Linux EC2: (SSH)**
+
+Open terminal and run:
+
+```
+chmod 400 mykey.pem
+ssh -i "mykey.pem" ec2-user@<Public-IP>
+```
+
+For Ubuntu AMI, user is `ubuntu`.
+
+---
+
+### **For Windows EC2: (RDP)**
+
+* Download **RDP password** (decrypt using .pem key)
+* Open Remote Desktop on your PC
+* Enter:
+  `Public-IP`
+* Login using provided username & password.
+
+---
+
+## **8. Configure the VM**
+
+Examples:
+
+### **Linux**
+
+```
+sudo yum update -y
+sudo yum install httpd -y
+sudo systemctl start httpd
+```
+
+### **Windows**
+
+* Install software using Server Manager
+* Configure IIS, firewall rules, etc.
+
+---
+
+## **9. Stop / Terminate the Instance**
+
+When done, return to EC2 Dashboard:
+
+* **Stop** → VM shuts down but persists
+* **Terminate** → VM gets deleted (cannot be recovered)
+
+This prevents unwanted billing.
+
+---
+
+# **Conclusion**
+
+Successfully launched and configured an Amazon EC2 virtual machine by selecting AMI, instance type, key pair, security group, storage, and connected using SSH/RDP, simulating cloud-based virtual server provisioning.
+
+---
+
+If you want, I can also provide:
+
+✅ Screenshot placeholders
+✅ A neatly formatted **practical journal write-up**
+✅ Viva questions & answers
+
+Just tell me!

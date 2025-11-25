@@ -1,0 +1,195 @@
+Here is a **clean, exam-ready** explanation for the experiment **“Launching a Website using AWS”** — perfect for journals, practical submission, or viva.
+
+---
+
+# **Experiment: Launching a Website using AWS**
+
+## **Aim:**
+
+To host and deploy a simple static or dynamic website using Amazon Web Services (AWS) services such as EC2, S3, or a combination of both.
+
+---
+
+# **Method 1 (Most Common for Practical): Host Website on EC2**
+
+## **Steps:**
+
+### **1. Log in to AWS Console**
+
+Navigate to:
+[https://console.aws.amazon.com/](https://console.aws.amazon.com/)
+
+---
+
+### **2. Launch an EC2 Instance**
+
+1. Open **EC2 Dashboard**
+2. Click **Launch Instance**
+3. Enter a name such as **MyWebServer**
+4. Choose an AMI:
+
+   * **Amazon Linux 2** (free-tier)
+   * Or **Ubuntu Server**
+5. Choose instance type:
+
+   * **t2.micro** (free-tier)
+6. Create/Select a **Key Pair** to SSH into the server.
+7. Configure **Security Group**:
+
+   * Allow **SSH (22)**
+   * Allow **HTTP (80)**  ← required for website
+   * (Optional: HTTPS 443)
+
+Click **Launch**.
+
+---
+
+### **3. Connect to EC2 Instance**
+
+For Linux (SSH):
+
+```
+ssh -i "mykey.pem" ec2-user@<Public-IP>
+```
+
+For Ubuntu:
+
+```
+ssh -i "mykey.pem" ubuntu@<Public-IP>
+```
+
+---
+
+### **4. Install Web Server (Apache / Nginx)**
+
+#### **For Amazon Linux 2:**
+
+```
+sudo yum update -y
+sudo yum install httpd -y
+sudo systemctl start httpd
+sudo systemctl enable httpd
+```
+
+#### **For Ubuntu:**
+
+```
+sudo apt update
+sudo apt install apache2 -y
+sudo systemctl start apache2
+sudo systemctl enable apache2
+```
+
+---
+
+### **5. Upload Website Files**
+
+Upload your `index.html` or project files:
+
+```
+sudo nano /var/www/html/index.html
+```
+
+Or upload using SCP / SFTP tools like **WinSCP**.
+
+Example simple file:
+
+```
+<html>
+  <h1>Welcome to My AWS Website!</h1>
+</html>
+```
+
+---
+
+### **6. Test the Website**
+
+Open browser →
+
+```
+http://<Public-IP-address>
+```
+
+Your website should load successfully.
+
+---
+
+### **7. (Optional) Assign Elastic IP**
+
+To keep the website's IP fixed:
+
+* Go to **EC2 → Elastic IPs**
+* Allocate a new IP
+* Associate it with your instance
+
+---
+
+### **8. Stop or Terminate Instance**
+
+To avoid charges:
+
+* **Stop** → shuts down (keeps data)
+* **Terminate** → deletes the VM (cannot recover)
+
+---
+
+# **Method 2: Hosting Static Website on S3 (Alternative Practical)**
+
+### **1. Open S3 Service**
+
+Click **Create Bucket**
+
+* Bucket name (must be unique globally)
+* Enable **ACLs**
+* Uncheck *Block all public access*
+* Create bucket
+
+---
+
+### **2. Upload Website Files**
+
+Upload:
+
+* `index.html`
+* `error.html` (optional)
+
+---
+
+### **3. Enable Static Website Hosting**
+
+* Go to **Bucket → Properties**
+* Scroll to **Static Website Hosting**
+* Enable it
+* Set **index.html** as the homepage
+
+---
+
+### **4. Make Files Public**
+
+Select files → Actions → **Make public**
+
+---
+
+### **5. Open Website URL**
+
+AWS provides a URL like:
+
+```
+http://<bucket-name>.s3-website-<region>.amazonaws.com
+```
+
+---
+
+# **Conclusion**
+
+A website was successfully hosted on AWS using EC2 (web server hosting) or S3 (static site hosting). Configurations included launching EC2, setting security rules, installing web server software, deploying HTML files, and accessing the site through the public IP/URL.
+
+---
+
+If you want, I can also write:
+
+✅ A detailed journal write-up
+✅ Explanation for each line of EC2 setup commands
+✅ Viva questions & answers for this experiment
+
+Just tell me!
